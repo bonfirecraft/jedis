@@ -12,25 +12,25 @@
 	<version>8.1.0</version>
 	<name>Jedis</name>
 	<description>Modified Jedis library to support java 21 and uses a simple object pool. This is a blazingly small and sane Redis java client.</description>
-	<url>https://github.com/BonfireTrunk/jedis</url>
+	<url>https://github.com/bonfirecraft/jedis</url>
 
 	<licenses>
 		<license>
 			<name>MIT</name>
-			<url>https://github.com/BonfireTrunk/jedis/blob/master/LICENSE</url>
+			<url>https://github.com/bonfirecraft/jedis/blob/master/LICENSE</url>
 			<distribution>repo</distribution>
 		</license>
 	</licenses>
 
 	<issueManagement>
 		<system>github</system>
-		<url>https://github.com/BonfireTrunk/jedis/issues</url>
+		<url>https://github.com/bonfirecraft/jedis/issues</url>
 	</issueManagement>
 
 	<scm>
-		<connection>scm:git:git@github.com:BonfireTrunk/jedis.git</connection>
-		<url>scm:git:git@github.com:BonfireTrunk/jedis.git</url>
-		<developerConnection>scm:git:git@github.com:BonfireTrunk/jedis.git</developerConnection>
+		<connection>scm:git:git@github.com:bonfirecraft/jedis.git</connection>
+		<url>scm:git:git@github.com:bonfirecraft/jedis.git</url>
+		<developerConnection>scm:git:git@github.com:bonfirecraft/jedis.git</developerConnection>
 		<tag>HEAD</tag>
 	</scm>
 
