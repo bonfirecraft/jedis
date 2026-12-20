@@ -16,7 +16,7 @@ jobs:
     permissions:
       contents: write
       packages: write
-    uses: BonfireTrunk/.github/.github/workflows/maven-release.yml@prime
+    uses: bonfirecraft/.github/.github/workflows/maven-release.yml@v2.0.0
     with:
       # Integration tests need a Redis server, which the runner does not have
       maven-args: -DskipIntegrationTests=true

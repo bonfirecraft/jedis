@@ -22,7 +22,7 @@ SimpleObjectPoolConfig poolConfig = JedisPoolConfig.builder()
 
 When every connection is borrowed, `getResource()` waits up to 10 seconds for one to be returned, then throws `JedisException`. Change this with `waitingForObjectTimeout`: a negative duration waits forever, `Duration.ZERO` fails immediately.
 
-Take into account that `JedisPool` is configured with simple-object-pool's [SimpleObjectPoolConfig](https://github.com/BonfireTrunk/simple-object-pool) which has a lot of configuration parameters. 
+Take into account that `JedisPool` is configured with simple-object-pool's [SimpleObjectPoolConfig](https://github.com/bonfirecraft/simple-object-pool) which has a lot of configuration parameters. 
 We've set some defined ones which suit most of the cases. In case, you experience [issues](https://github.com/xetorthio/jedis/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+JedisPool) tuning these parameters may help.
 
 ## How to configure the buffer size of socket(s)
