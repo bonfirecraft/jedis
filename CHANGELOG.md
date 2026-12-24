@@ -2,6 +2,13 @@
 
 All notable changes to this fork of [Jedis](https://github.com/redis/jedis) are documented here. Changes that come from upstream are listed in the [Jedis release notes](https://github.com/redis/jedis/releases). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [8.1.1] - 2026-12-24
+
+### Changed
+
+- Connection pools use `today.bonfire.oss:simple-object-pool` 3.0.1 (was 3.0.0), picking up pool waiter wake-up handoff, atomic close visibility, and idle validation and eviction fixes.
+- Updated repository and SCM URLs to the `bonfirecraft` GitHub organization.
+
 ## [8.1.0] - 2026-11-27
 
 ### Changed

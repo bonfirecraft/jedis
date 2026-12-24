@@ -179,18 +179,18 @@ public abstract class AbstractRebindBehaviorTest {
       mockServer1.sendPushMessageToAll("MOVING", 30, 60, "localhost:" + mockServer2.getPort());
 
       // Command on the active connection triggers the rebind; the handoff hook (pool eviction)
-      // runs off the notifying thread, so the idle connection disappears asynchronously.
+      // runs off the notifying thread, destroying the retired idle connection on server1 and
+      // refilling minPoolSize at once against server2 (commons-pool2 leaves that to the next
+      // evictor run).
       assertTrue(activeConnection.ping());
       await().atMost(Duration.ofSeconds(1)).pollInterval(Duration.ofMillis(20))
-          .until(() -> pool.getNumIdle() == 0);
+          .untilAsserted(() -> {
+            assertEquals(1, pool.stats().destroyed());
+            assertEquals(1, pool.getNumIdle());
+            assertEquals(1, mockServer1.getConnectedClientCount());
+            assertEquals(1, mockServer2.getConnectedClientCount());
+          });
       assertEquals(1, pool.getNumActive());
-
-      await().atMost(Duration.ofSeconds(1)).pollInterval(Duration.ofMillis(20))
-          .until(() -> mockServer1.getConnectedClientCount() == 1);
-      assertEquals(1, mockServer1.getConnectedClientCount());
-      // simple-object-pool's evict() refills minPoolSize at once, so the replacement idle
-      // connection already targets server2 (commons-pool2 leaves that to the next evictor run)
-      assertEquals(1, mockServer2.getConnectedClientCount());
 
       assertEquals("PONG", client.ping());
       assertEquals(1, mockServer1.getConnectedClientCount());

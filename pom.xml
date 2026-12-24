@@ -9,7 +9,7 @@
 	<packaging>jar</packaging>
 	<groupId>today.bonfire.oss</groupId>
 	<artifactId>jedis</artifactId>
-	<version>8.1.0</version>
+	<version>8.1.1</version>
 	<name>Jedis</name>
 	<description>Modified Jedis library to support java 21 and uses a simple object pool. This is a blazingly small and sane Redis java client.</description>
 	<url>https://github.com/bonfirecraft/jedis</url>
@@ -63,7 +63,7 @@
 		<dependency>
 			<groupId>today.bonfire.oss</groupId>
 			<artifactId>simple-object-pool</artifactId>
-			<version>3.0.0</version>
+			<version>3.0.1</version>
 		</dependency>
 		<dependency>
 			<groupId>org.json</groupId>
